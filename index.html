@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fashionably Late Valentine</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #fff0f5;
+      color: #2b1922;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(190, 24, 93, 0.12);
+      position: relative;
+    }
+    .photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      background: #ffe4ec;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 2px dashed #f472b6;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 20px;
+      min-height: 64px;
+      position: relative;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    #yesBtn {
+      background: #e11d48;
+      color: #fff;
+    }
+    #noBtn {
+      background: #fce7f3;
+      color: #9d174d;
+      position: relative;
+    }
+    #celebration { display: none; }
+    .upload-label {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #be185d;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card" id="askCard">
+    <div class="photo-box">
+      <span id="placeholderText">Add your photo below</span>
+      <img id="previewImg" alt="Valentine photo" />
+    </div>
+    <label class="upload-label" for="photoInput">Choose a picture</label>
+    <input type="file" id="photoInput" accept="image/*" />
+
+    <h2>Fashionably Late Valentine?</h2>
+    <p>I know I missed the exact date, so consider this an official belated ask. Be my Valentine?</p>
+
+    <div class="buttons" id="btnArea">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <div class="card" id="celebration">
+    <h2>Officially Approved!</h2>
+    <p>Better late than never. Let's make up for the missed date soon.</p>
+  </div>
+
+  <script>
+    const photoInput = document.getElementById('photoInput');
+    const previewImg = document.getElementById('previewImg');
+    const placeholderText = document.getElementById('placeholderText');
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const askCard = document.getElementById('askCard');
+    const celebration = document.getElementById('celebration');
+
+    let yesScale = 1;
+    const dodgeTexts = ["Nice try", "Too late to say no", "Wrong button", "Try again"];
+    let dodgeCount = 0;
+
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      previewImg.src = URL.createObjectURL(file);
+      previewImg.style.display = 'block';
+      placeholderText.style.display = 'none';
+    });
+
+    function moveNoButton() {
+      noBtn.style.position = 'fixed';
+      const pad = 24;
+      const maxX = Math.max(pad, window.innerWidth - noBtn.offsetWidth - pad);
+      const maxY = Math.max(pad, window.innerHeight - noBtn.offsetHeight - pad);
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+      noBtn.textContent = dodgeTexts[dodgeCount % dodgeTexts.length];
+      dodgeCount++;
+
+      yesScale = Math.min(yesScale + 0.15, 2.2);
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+    noBtn.addEventListener('click', moveNoButton);
+
+    yesBtn.addEventListener('click', () => {
+      noBtn.style.display = 'none';
+      askCard.style.display = 'none';
+      celebration.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
